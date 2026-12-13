@@ -87,6 +87,8 @@ def test_api_triage_and_health():
 
     client = TestClient(app)
     assert client.get("/health").json()["status"] == "ok"
+    home = client.get("/")
+    assert home.status_code == 200 and "Triage ticket" in home.text
     body = client.post("/triage", json={"text": "My VPN keeps disconnecting. Reach me at kim@corp.com"}).json()
     assert body["category"] == "network_vpn"
     assert body["personal_data_redacted"] == {"EMAIL": 1}

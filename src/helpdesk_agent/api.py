@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from helpdesk_agent import __version__, build_agent
@@ -18,6 +20,15 @@ class TicketIn(BaseModel):
     text: str = Field(
         min_length=3, max_length=5000, examples=["My VPN keeps disconnecting every few minutes since this morning."]
     )
+
+
+_DEMO = (Path(__file__).parent / "static" / "index.html").read_text(encoding="utf-8")
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def demo() -> str:
+    """A small page for trying the agent in a browser."""
+    return _DEMO
 
 
 @app.get("/health")

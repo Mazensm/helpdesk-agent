@@ -4,6 +4,8 @@
 
 ![CI](https://github.com/Mazensm/helpdesk-agent/actions/workflows/ci.yml/badge.svg) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue) ![mypy strict](https://img.shields.io/badge/mypy-strict-informational) ![Azure](https://img.shields.io/badge/deploy-Azure%20Container%20Apps-0078D4)
 
+**Live demo:** https://helpdesk-agent.nicemoss-0895a555.northcentralus.azurecontainerapps.io (running on Azure Container Apps)
+
 IT service desks spend much of their day on the same twenty questions: password resets, VPN drops, a full mailbox. This agent reads a ticket, searches the knowledge base, checks service status, and then either answers with steps grounded in a real article or hands the ticket to the right human team with a priority. It never sends personal data to the model.
 
 ```
