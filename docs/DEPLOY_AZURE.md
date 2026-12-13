@@ -23,25 +23,39 @@ az provider register --namespace Microsoft.OperationalInsights
 
 ## 3. Deploy
 
-From the root of this repo:
+Every push to `main` builds the image and publishes it to GitHub Container Registry as `ghcr.io/mazensm/helpdesk-agent:latest`. Azure pulls that image, so nothing has to be built in Azure. Azure for Students subscriptions don't allow building images in Azure Container Registry.
+
+Student subscriptions only allow a few regions. Check yours:
+
+```bash
+az policy assignment list --query "[].{policy:displayName, regions:parameters.listOfAllowedLocations.value}" -o json
+```
+
+Then deploy to one of them:
 
 ```bash
 az containerapp up \
   --name helpdesk-agent \
   --resource-group helpdesk-agent-rg \
-  --location eastus \
-  --source . \
+  --location northcentralus \
+  --image ghcr.io/mazensm/helpdesk-agent:latest \
   --ingress external \
   --target-port 8000 \
   --env-vars MODEL_PROVIDER=rule
 ```
 
-Azure builds the Docker image in the cloud (Azure Container Registry), creates the Container App, and prints a URL like `https://helpdesk-agent.<something>.eastus.azurecontainerapps.io`.
+It prints a URL like `https://helpdesk-agent.<something>.northcentralus.azurecontainerapps.io`.
+
+To ship a new version after pushing to `main`:
+
+```bash
+az containerapp update -n helpdesk-agent -g helpdesk-agent-rg --image ghcr.io/mazensm/helpdesk-agent:latest
+```
 
 ## 4. Try it
 
 ```bash
-URL=https://helpdesk-agent.<something>.eastus.azurecontainerapps.io
+URL=https://helpdesk-agent.<something>.northcentralus.azurecontainerapps.io
 curl $URL/health
 curl -X POST $URL/triage -H 'content-type: application/json' \
   -d '{"text": "My VPN keeps disconnecting. Email me at sam@example.com"}'
