@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: mypy
+      - run: pytest -q
+      - name: Evaluate the agent (baseline model, no API key needed)
+        run: |
+          helpdesk-agent eval | tee eval.txt
+          { echo '### Agent evaluation'; echo '```'; cat eval.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t helpdesk-agent .
+      - name: Smoke test the container
+        run: |
+          docker run -d -p 8000:8000 --name agent helpdesk-agent
+          for i in $(seq 1 20); do curl -fs localhost:8000/health && break; sleep 1; done
+          curl -fs -X POST localhost:8000/triage -H 'content-type: application/json' \
+            -d '{"text":"My VPN keeps disconnecting"}' | tee out.json
+          python3 -c "import json; d=json.load(open('out.json')); assert d['category']=='network_vpn', d"

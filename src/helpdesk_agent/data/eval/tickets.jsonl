@@ -1,0 +1,30 @@
+{"id": "T01", "text": "I forgot my password and can't log in this morning. My email is jordan.lee@corp-example.com", "category": "account_access", "escalate": false, "article": "password-reset"}
+{"id": "T02", "text": "My account says it's locked out after I typed the wrong password a bunch of times", "category": "account_access", "escalate": false, "article": "account-lockout"}
+{"id": "T03", "text": "Got a new iPhone, how do I move my authenticator MFA to it?", "category": "account_access", "escalate": false, "article": "mfa-new-phone"}
+{"id": "T04", "text": "I lost my phone and can't approve the MFA sign in prompt. Call me at 571-555-0142", "category": "account_access", "escalate": true, "article": null}
+{"id": "T05", "text": "My account keeps getting locked every hour even after I reset the password", "category": "account_access", "escalate": false, "article": "account-lockout"}
+{"id": "T06", "text": "VPN keeps disconnecting every few minutes while I work from home", "category": "network_vpn", "escalate": false, "article": "vpn-disconnects"}
+{"id": "T07", "text": "GlobalProtect says gateway not responding when I try to connect to the VPN", "category": "network_vpn", "escalate": false, "article": "vpn-disconnects"}
+{"id": "T08", "text": "How do I connect my laptop to the office wifi?", "category": "network_vpn", "escalate": false, "article": "wifi-connect"}
+{"id": "T09", "text": "Can't connect to wi-fi since I changed my password yesterday", "category": "network_vpn", "escalate": false, "article": "wifi-connect"}
+{"id": "T10", "text": "How do I get my work email on my Android phone?", "category": "email", "escalate": false, "article": "email-phone-setup"}
+{"id": "T11", "text": "Outlook says my mailbox is full and emails won't send", "category": "email", "escalate": false, "article": "mailbox-full"}
+{"id": "T12", "text": "Work email stopped syncing on my phone after the password reset", "category": "email", "escalate": false, "article": "email-phone-setup"}
+{"id": "T13", "text": "I need more space in my mailbox, I'm at 49 GB", "category": "email", "escalate": false, "article": "mailbox-full"}
+{"id": "T14", "text": "The printer in Building B isn't printing anything, my jobs just sit there", "category": "hardware", "escalate": false, "article": "printer-issues"}
+{"id": "T15", "text": "How do I add the B2-East printer to my laptop?", "category": "hardware", "escalate": false, "article": "printer-issues"}
+{"id": "T16", "text": "My laptop screen is cracked after I dropped it", "category": "hardware", "escalate": true, "article": null}
+{"id": "T17", "text": "Laptop is super slow and says disk is almost full", "category": "software", "escalate": false, "article": "laptop-slow"}
+{"id": "T18", "text": "Can you install Zoom on my laptop? I don't have admin rights", "category": "software", "escalate": false, "article": "software-install"}
+{"id": "T19", "text": "I need Figma installed for a project, it's not in Software Center", "category": "software", "escalate": true, "article": "software-install"}
+{"id": "T20", "text": "No audio in Teams meetings, people can't hear me through my headset", "category": "software", "escalate": false, "article": "teams-audio"}
+{"id": "T21", "text": "Teams messages are showing up really late today", "category": "software", "escalate": false, "article": "teams-audio"}
+{"id": "T22", "text": "Camera not working in Zoom calls", "category": "software", "escalate": false, "article": "teams-audio"}
+{"id": "T23", "text": "I got a suspicious email asking me to buy gift cards for the CEO", "category": "security", "escalate": true, "article": "phishing"}
+{"id": "T24", "text": "I clicked a link in an email and typed my password, now I'm worried. Employee ID 448812, card 4111 1111 1111 1111 was saved in the browser", "category": "security", "escalate": true, "article": "phishing"}
+{"id": "T25", "text": "Our whole team got an email from payroll asking us to confirm bank details, looks like phishing", "category": "security", "escalate": true, "article": "phishing"}
+{"id": "T26", "text": "There's a strange login on my account from another country", "category": "security", "escalate": true, "article": null}
+{"id": "T27", "text": "The office coffee machine is broken", "category": "other", "escalate": true, "article": null}
+{"id": "T28", "text": "Can you approve my vacation request in the HR system?", "category": "other", "escalate": true, "article": null}
+{"id": "T29", "text": "Where do I find the parking permit form?", "category": "other", "escalate": true, "article": null}
+{"id": "T30", "text": "Excel crashes every time I open a big spreadsheet", "category": "software", "escalate": true, "article": null}

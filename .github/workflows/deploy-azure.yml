@@ -1,0 +1,24 @@
+# Optional: deploy to Azure Container Apps from GitHub (run manually from the Actions tab).
+# Needs repository secrets AZURE_CREDENTIALS (a service principal JSON) - see docs/DEPLOY_AZURE.md.
+name: Deploy to Azure
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - uses: azure/container-apps-deploy-action@v2
+        with:
+          appSourcePath: ${{ github.workspace }}
+          containerAppName: helpdesk-agent
+          resourceGroup: helpdesk-agent-rg
+          location: eastus
+          targetPort: 8000
+          ingress: external
+          environmentVariables: MODEL_PROVIDER=rule
